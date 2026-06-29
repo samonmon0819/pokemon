@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Champions Damage Helper v0.8</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <p>Pokémon Champions Helper</p>
+    <h1>Champions Damage Helper</h1>
+  </div>
+  <button id="reset">初期化</button>
+</header>
+<nav>
+  <button data-s="home" class="on">ホーム</button>
+  <button data-s="team">構築</button>
+  <button data-s="battle">相手</button>
+  <button data-s="calc">ダメ計</button>
+</nav>
+<main>
+  <section id="home" class="screen on">
+    <div class="card hero">
+      <h2>全ポケモンDBローダー版</h2>
+      <p>画像なし。初回だけチャンピオンズDBを取得して保存。2回目以降は保存済みDBで軽く動く。</p>
+      <div class="actions">
+        <button id="loadFull" class="primary">全DBを読み込む/更新</button>
+        <button data-j="team">構築登録へ</button>
+        <button data-j="battle">相手入力へ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>データ状態</h3>
+      <p id="dbStatus">起動中...</p>
+      <p id="summary">未登録</p>
+      <p class="muted">※ ネットが使えない場合は内蔵ミニDBで起動する。全DBを読み込んだ後はブラウザに保存される。</p>
+    </div>
+  </section>
+  <section id="team" class="screen">
+    <div class="card">
+      <h2>構築登録</h2>
+      <button id="sampleTeam">サンプル入力</button>
+      <div class="grid"><label>チーム名<input id="teamName"></label><label>トレーナー<input id="trainerName"></label></div>
+      <div id="teamForms"></div>
+      <button id="saveTeam" class="primary">保存</button>
+    </div>
+  </section>
+  <section id="battle" class="screen">
+    <div class="card">
+      <h2>相手パーティ</h2>
+      <button id="sampleOpp">サンプル入力</button>
+      <div id="oppForms" class="oppgrid"></div>
+      <button id="saveOpp" class="primary">保存してダメ計</button>
+    </div>
+  </section>
+  <section id="calc" class="screen">
+    <div class="layout">
+      <aside class="panel"><h3>攻撃側</h3><div id="atkList"></div><div class="mon"><div id="atkStats" class="stats"></div><div id="atkAvatar"></div><div><h2 id="atkName"></h2><p id="atkInfo"></p></div></div><div id="moveList"></div></aside>
+      <section class="result panel"><div id="hit" class="hit">--</div><div id="damage" class="damage">--</div><div class="bar"><i id="bar"></i></div><div id="percent" class="percent">--%</div><div id="presetList"></div></section>
+      <aside class="panel"><h3>防御側</h3><div id="defList"></div><div class="mon"><div id="defStats" class="stats"></div><div id="defAvatar"></div><div><h2 id="defName"></h2><p id="defInfo"></p></div></div><div id="presetBtns"></div></aside>
+    </div>
+  </section>
+</main>
+<footer>v0.8 FullDB Loader / No Images</footer>
+<script src="app.js"></script>
+</body>
+</html>
